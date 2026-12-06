@@ -88,3 +88,18 @@ def test_careful_forger_keeps_issuer_filler_convention():
     assert mrz.validate_td3_line2(forged).all_valid
     changed = [i for i, (a, b) in enumerate(zip(line, forged, strict=True)) if a != b]
     assert all(13 <= i <= 19 or i == 43 for i in changed)
+
+
+def test_repair_filler_restores_a_dropped_or_extra_chevron():
+    truth = "C772759751AZE8410191F2109158K1JYV66<<<<<<<10"
+    assert mrz.repair_filler(truth.replace("<<<<<<<", "<<<<<<")) == truth
+    assert mrz.repair_filler(truth.replace("<<<<<<<", "<<<<<<<<")) == truth
+    assert mrz.repair_filler(truth) == truth
+
+
+def test_repair_filler_cannot_hide_a_wrong_digit():
+    truth = "C772759751AZE8410191F2109158K1JYV66<<<<<<<10"
+    misread = truth.replace("8410191", "8410181").replace("<<<<<<<", "<<<<<<")
+    repaired = mrz.repair_filler(misread)
+    assert len(repaired) == 44
+    assert mrz.validate_td3_line2(repaired).all_valid is False

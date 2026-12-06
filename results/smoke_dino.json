@@ -1,0 +1,48 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T15:07:38+0530",
+    "git_commit": "0ab186e9225c73062c36be8e6fb0b02cf8c6a1e8",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/smoke_dino.py"
+    ]
+  },
+  "device": "mps",
+  "torch": "2.15.0",
+  "n_images": 170,
+  "models": {
+    "facebook/dinov2-small": {
+      "load_seconds": 0.39432104200386675,
+      "params_m": 22.056576,
+      "page": {
+        "seconds_per_image": 0.02161535441174398,
+        "feature_dim": 768,
+        "max_abs_diff_rerun": 0.0
+      },
+      "crop": {
+        "seconds_per_image": 0.016254170341177515,
+        "feature_dim": 768,
+        "max_abs_diff_rerun": 0.0
+      },
+      "mps_driver_allocated_gb": 1.210843136
+    },
+    "facebook/dinov2-base": {
+      "load_seconds": 0.4099536249996163,
+      "params_m": 86.58048,
+      "page": {
+        "seconds_per_image": 0.056784600982320944,
+        "feature_dim": 1536,
+        "max_abs_diff_rerun": 0.0
+      },
+      "crop": {
+        "seconds_per_image": 0.05166525612354128,
+        "feature_dim": 1536,
+        "max_abs_diff_rerun": 0.0
+      },
+      "mps_driver_allocated_gb": 1.521221632
+    }
+  }
+}

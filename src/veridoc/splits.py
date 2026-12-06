@@ -94,3 +94,19 @@ def _phash_cross_split(items: Sequence[Item], max_dist: int) -> list[str]:
                     if (ha ^ int(b.phash, 16)).bit_count() <= max_dist:
                         out.append(f"near-duplicate across {a_name}/{b_name}: {a.path} ~ {b.path}")
     return out
+
+
+def shard_of(group_id: str, n_shards: int, seed: str = "veridoc-v3-shard") -> int:
+    """Which of n_shards a document belongs to. Whole documents never straddle shards,
+    so a Kaggle session that dies mid-run can be re-run for its shard alone."""
+    if n_shards < 1:
+        raise ValueError("n_shards must be >= 1")
+    return min(int(bucket(group_id, seed=seed) * n_shards), n_shards - 1)
+
+
+def parse_shard(spec: str) -> tuple[int, int]:
+    """'3/20' -> (3, 20); shards are numbered from 0."""
+    i, n = (int(x) for x in spec.split("/"))
+    if not 0 <= i < n:
+        raise ValueError(f"bad shard {spec!r}")
+    return i, n

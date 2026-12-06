@@ -1,0 +1,351 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T15:06:38+0530",
+    "git_commit": "0ab186e9225c73062c36be8e6fb0b02cf8c6a1e8",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/smoke_vlm.py",
+      "--only-mrz"
+    ]
+  },
+  "model": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+  "load_seconds": 1.8896445840000524,
+  "mlx_peak_memory_gb_after_load": 3.095408648,
+  "mlx_peak_memory_gb": 3.502981557,
+  "process_max_rss_gb": 3.757228032,
+  "seconds_per_call_mean": {
+    "mrz_crop": 2.9931527749749876
+  },
+  "n_calls": {
+    "mrz_crop": 40
+  },
+  "reading": {
+    "C0_mrz_exact": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    },
+    "C0_mrz_exact_after_filler_repair": {
+      "rate": 1.0,
+      "k": 20,
+      "n": 20
+    },
+    "C0_mrz_check_digits_valid_after_repair": {
+      "rate": 1.0,
+      "k": 20,
+      "n": 20
+    },
+    "C0_mrz_usable_birth_date": {
+      "rate": 1.0,
+      "k": 20,
+      "n": 20
+    },
+    "E0_careful_mrz_exact": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    },
+    "E0_careful_mrz_exact_after_filler_repair": {
+      "rate": 0.95,
+      "k": 19,
+      "n": 20
+    },
+    "E0_careful_mrz_check_digits_valid_after_repair": {
+      "rate": 0.95,
+      "k": 19,
+      "n": 20
+    },
+    "E0_careful_mrz_usable_birth_date": {
+      "rate": 0.95,
+      "k": 19,
+      "n": 20
+    }
+  },
+  "mrz_reads": [
+    {
+      "doc_id": "aze_passport/68",
+      "kind": "C0",
+      "truth": "C772759751AZE8410191F2109158K1JYV66<<<<<<<10",
+      "read": "C772759751AZE8410191F2109158K1JYV66<<<<<<10",
+      "repaired": "C772759751AZE8410191F2109158K1JYV66<<<<<<<10"
+    },
+    {
+      "doc_id": "aze_passport/68",
+      "kind": "E0_careful",
+      "truth": "C772759751AZE9210192F2109158K1JYV66<<<<<<<14",
+      "read": "C772759751AZE9210192F2109158K1JYV66<<<<<<14",
+      "repaired": "C772759751AZE9210192F2109158K1JYV66<<<<<<<14"
+    },
+    {
+      "doc_id": "aze_passport/90",
+      "kind": "C0",
+      "truth": "C067683855AZE0305299M23032118B9044W<<<<<<<80",
+      "read": "C067683855AZE0305299M23032118B9044W<<<<<<80",
+      "repaired": "C067683855AZE0305299M23032118B9044W<<<<<<<80"
+    },
+    {
+      "doc_id": "aze_passport/90",
+      "kind": "E0_careful",
+      "truth": "C067683855AZE0605298M23032118B9044W<<<<<<<80",
+      "read": "C067683855AZE0605298M23032118B9044W<<<<<<80",
+      "repaired": "C067683855AZE0605298M23032118B9044W<<<<<<<80"
+    },
+    {
+      "doc_id": "aze_passport/85",
+      "kind": "C0",
+      "truth": "C289410222AZE5812093F290905962VJ5V0<<<<<<<88",
+      "read": "C289410222AZE5812093F290905962VJ5V0<<<<<<88",
+      "repaired": "C289410222AZE5812093F290905962VJ5V0<<<<<<<88"
+    },
+    {
+      "doc_id": "aze_passport/85",
+      "kind": "E0_careful",
+      "truth": "C289410222AZE5212095F290905962VJ5V0<<<<<<<88",
+      "read": "C289410222AZE5212095F290905962VJ5V0<<<<<<88",
+      "repaired": "C289410222AZE5212095F290905962VJ5V0<<<<<<<88"
+    },
+    {
+      "doc_id": "aze_passport/87",
+      "kind": "C0",
+      "truth": "C740944385AZE6909080F210524204CZ4KX<<<<<<<26",
+      "read": "C740944385AZE6909080F210524204CZ4KX<<<<<<26",
+      "repaired": "C740944385AZE6909080F210524204CZ4KX<<<<<<<26"
+    },
+    {
+      "doc_id": "aze_passport/87",
+      "kind": "E0_careful",
+      "truth": "C740944385AZE6509088F210524204CZ4KX<<<<<<<26",
+      "read": "C740944385AZE6509088F210524204CZ4KX<<<<<<26",
+      "repaired": "C740944385AZE6509088F210524204CZ4KX<<<<<<<26"
+    },
+    {
+      "doc_id": "aze_passport/07",
+      "kind": "C0",
+      "truth": "C676887068AZE9704057F280131520RK9UQ<<<<<<<04",
+      "read": "C676887068AZE9704057F280131520RK9UQ<<<<<<04",
+      "repaired": "C676887068AZE9704057F280131520RK9UQ<<<<<<<04"
+    },
+    {
+      "doc_id": "aze_passport/07",
+      "kind": "E0_careful",
+      "truth": "C676887068AZE0504058F280131520RK9UQ<<<<<<<08",
+      "read": "C676887068AZE0504058F280131520RK9UQ<<<<<<08",
+      "repaired": "C676887068AZE0504058F280131520RK9UQ<<<<<<<08"
+    },
+    {
+      "doc_id": "grc_passport/47",
+      "kind": "C0",
+      "truth": "AP48151996GRC7812042F2411026<<<<<<<<<<<<<<00",
+      "read": "AP48151996GRC7812042F2411026<<<<<<<<<<<<<<00",
+      "repaired": "AP48151996GRC7812042F2411026<<<<<<<<<<<<<<00"
+    },
+    {
+      "doc_id": "grc_passport/47",
+      "kind": "E0_careful",
+      "truth": "AP48151996GRC7312047F2411026<<<<<<<<<<<<<<00",
+      "read": "AP48151996GRC7312047F2411026<<<<<<<<<<<<<<00",
+      "repaired": "AP48151996GRC7312047F2411026<<<<<<<<<<<<<<00"
+    },
+    {
+      "doc_id": "grc_passport/73",
+      "kind": "C0",
+      "truth": "AK61235100GRC9901199M2403074<<<<<<<<<<<<<<08",
+      "read": "AK61235100GRC9901199M2403074<<<<<<<<<<<<<<08",
+      "repaired": "AK61235100GRC9901199M2403074<<<<<<<<<<<<<<08"
+    },
+    {
+      "doc_id": "grc_passport/73",
+      "kind": "E0_careful",
+      "truth": "AK61235100GRC9601190M2403074<<<<<<<<<<<<<<08",
+      "read": "AK61235100GRC9601190M2403074<<<<<<<<<<<<<<08",
+      "repaired": "AK61235100GRC9601190M2403074<<<<<<<<<<<<<<08"
+    },
+    {
+      "doc_id": "grc_passport/20",
+      "kind": "C0",
+      "truth": "AN06210949GRC9808069M2202211<<<<<<<<<<<<<<06",
+      "read": "AN06210949GRC9808069M2202211<<<<<<<<<<<<<<06",
+      "repaired": "AN06210949GRC9808069M2202211<<<<<<<<<<<<<<06"
+    },
+    {
+      "doc_id": "grc_passport/20",
+      "kind": "E0_careful",
+      "truth": "AN06210949GRC9008065M2202211<<<<<<<<<<<<<<06",
+      "read": "AN06210949GRC9008065M2202211<<<<<<<<<<<<<<06",
+      "repaired": "AN06210949GRC9008065M2202211<<<<<<<<<<<<<<06"
+    },
+    {
+      "doc_id": "grc_passport/76",
+      "kind": "C0",
+      "truth": "AN00716092GRC7907061F2010267<<<<<<<<<<<<<<06",
+      "read": "AN00716092GRC7907061F2010267<<<<<<<<<<<<06",
+      "repaired": "AN00716092GRC7907061F2010267<<<<<<<<<<<<<<06"
+    },
+    {
+      "doc_id": "grc_passport/76",
+      "kind": "E0_careful",
+      "truth": "AN00716092GRC7607062F2010267<<<<<<<<<<<<<<06",
+      "read": "AN00716092GRC7607062F2010267<<<<<<<<<<<<<<06",
+      "repaired": "AN00716092GRC7607062F2010267<<<<<<<<<<<<<<06"
+    },
+    {
+      "doc_id": "grc_passport/41",
+      "kind": "C0",
+      "truth": "AN65125918GRC0004019M2307183<<<<<<<<<<<<<<04",
+      "read": "AN65125918GRC0004019M2307183<<<<<<<<<<<<<<<04",
+      "repaired": "AN65125918GRC0004019M2307183<<<<<<<<<<<<<<04"
+    },
+    {
+      "doc_id": "grc_passport/41",
+      "kind": "E0_careful",
+      "truth": "AN65125918GRC0304018M2307183<<<<<<<<<<<<<<04",
+      "read": "AN65125918GRC0304018M2307183<<<<<<<<<<<<<<<04",
+      "repaired": "AN65125918GRC0304018M2307183<<<<<<<<<<<<<<04"
+    },
+    {
+      "doc_id": "lva_passport/39",
+      "kind": "C0",
+      "truth": "LV46014555LVA7101010F2507101010171<11825<<30",
+      "read": "LV46014555LVA7101010F2507101010171<11825<<30",
+      "repaired": "LV46014555LVA7101010F2507101010171<11825<<30"
+    },
+    {
+      "doc_id": "lva_passport/39",
+      "kind": "E0_careful",
+      "truth": "LV46014555LVA6701011F2507101010171<11825<<36",
+      "read": "LV46014555LVA6701011F250710101010171<11825<<36",
+      "repaired": "LV46014555LVA6701011F250710101010171<11825<<36"
+    },
+    {
+      "doc_id": "lva_passport/51",
+      "kind": "C0",
+      "truth": "LV71157713LVA7502167M2704151160275<15370<<58",
+      "read": "LV71157713LVA7502167M2704151160275<15370<<58",
+      "repaired": "LV71157713LVA7502167M2704151160275<15370<<58"
+    },
+    {
+      "doc_id": "lva_passport/51",
+      "kind": "E0_careful",
+      "truth": "LV71157713LVA7102165M2704151160275<15370<<58",
+      "read": "LV71157713LVA7102165M2704151160275<15370<<58",
+      "repaired": "LV71157713LVA7102165M2704151160275<15370<<58"
+    },
+    {
+      "doc_id": "lva_passport/14",
+      "kind": "C0",
+      "truth": "LV97632210LVA8306041M2301136040683<18067<<76",
+      "read": "LV97632210LVA8306041M2301136040683<18067<<76",
+      "repaired": "LV97632210LVA8306041M2301136040683<18067<<76"
+    },
+    {
+      "doc_id": "lva_passport/14",
+      "kind": "E0_careful",
+      "truth": "LV97632210LVA8406044M2301136040683<18067<<76",
+      "read": "LV97632210LVA8406044M2301136040683<18067<<76",
+      "repaired": "LV97632210LVA8406044M2301136040683<18067<<76"
+    },
+    {
+      "doc_id": "lva_passport/97",
+      "kind": "C0",
+      "truth": "LV52841668LVA0308267F2804121260803<21501<<40",
+      "read": "LV52841668LVA0308267F2804121260803<21501<<40",
+      "repaired": "LV52841668LVA0308267F2804121260803<21501<<40"
+    },
+    {
+      "doc_id": "lva_passport/97",
+      "kind": "E0_careful",
+      "truth": "LV52841668LVA9608269F2804121260803<21501<<46",
+      "read": "LV52841668LVA9608269F2804121260803<21501<<46",
+      "repaired": "LV52841668LVA9608269F2804121260803<21501<<46"
+    },
+    {
+      "doc_id": "lva_passport/32",
+      "kind": "C0",
+      "truth": "LV02622813LVA7111103M2503206101171<14387<<68",
+      "read": "LV02622813LVA7111103M2503206101171<14387<<68",
+      "repaired": "LV02622813LVA7111103M2503206101171<14387<<68"
+    },
+    {
+      "doc_id": "lva_passport/32",
+      "kind": "E0_careful",
+      "truth": "LV02622813LVA6311102M2503206101171<14387<<64",
+      "read": "LV02622813LVA6311102M2503206101171<14387<<64",
+      "repaired": "LV02622813LVA6311102M2503206101171<14387<<64"
+    },
+    {
+      "doc_id": "srb_passport/01",
+      "kind": "C0",
+      "truth": "2834304833SRB7011225M21010372211970763275<88",
+      "read": "2834304833SRB7011225M21010372211970763275<88",
+      "repaired": "2834304833SRB7011225M21010372211970763275<88"
+    },
+    {
+      "doc_id": "srb_passport/01",
+      "kind": "E0_careful",
+      "truth": "2834304833SRB6711229M21010372211970763275<84",
+      "read": "2834304833SRB6711229M21010372211970763275<84",
+      "repaired": "2834304833SRB6711229M21010372211970763275<84"
+    },
+    {
+      "doc_id": "srb_passport/49",
+      "kind": "C0",
+      "truth": "4730540263SRB7902192F27111621902979433625<64",
+      "read": "4730540263SRB7902192F27111621902979433625<64",
+      "repaired": "4730540263SRB7902192F27111621902979433625<64"
+    },
+    {
+      "doc_id": "srb_passport/49",
+      "kind": "E0_careful",
+      "truth": "4730540263SRB8302191F27111621902979433625<68",
+      "read": "4730540263SRB8302191F27111621902979433625<68",
+      "repaired": "4730540263SRB8302191F27111621902979433625<68"
+    },
+    {
+      "doc_id": "srb_passport/70",
+      "kind": "C0",
+      "truth": "6882107848SRB8008127M28030321208980202778<86",
+      "read": "6882107848SRB8008127M28030321208980202778<86",
+      "repaired": "6882107848SRB8008127M28030321208980202778<86"
+    },
+    {
+      "doc_id": "srb_passport/70",
+      "kind": "E0_careful",
+      "truth": "6882107848SRB8108120M28030321208980202778<86",
+      "read": "6882107848SRB8108120M28030321208980202778<86",
+      "repaired": "6882107848SRB8108120M28030321208980202778<86"
+    },
+    {
+      "doc_id": "srb_passport/77",
+      "kind": "C0",
+      "truth": "0539681716SRB7505113F23080101105975951623<48",
+      "read": "0539681716SRB7505113F23080101105975951623<48",
+      "repaired": "0539681716SRB7505113F23080101105975951623<48"
+    },
+    {
+      "doc_id": "srb_passport/77",
+      "kind": "E0_careful",
+      "truth": "0539681716SRB7305117F23080101105975951623<48",
+      "read": "0539681716SRB7305117F23080101105975951623<48",
+      "repaired": "0539681716SRB7305117F23080101105975951623<48"
+    },
+    {
+      "doc_id": "srb_passport/34",
+      "kind": "C0",
+      "truth": "9079697847SRB8901170M27120111701989264279<90",
+      "read": "9079697847SRB8901170M27120111701989264279<90",
+      "repaired": "9079697847SRB8901170M27120111701989264279<90"
+    },
+    {
+      "doc_id": "srb_passport/34",
+      "kind": "E0_careful",
+      "truth": "9079697847SRB9001170M27120111701989264279<94",
+      "read": "9079697847SRB9001170M27120111701989264279<94",
+      "repaired": "9079697847SRB9001170M27120111701989264279<94"
+    }
+  ],
+  "judge_answers_smoke_only": [],
+  "note": "Reading rates are against the intended value. Judge answers are a timing smoke test (n=6), not an accuracy result."
+}

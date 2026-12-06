@@ -59,3 +59,16 @@ def test_mutation_near_duplicate_across_splits_is_caught():
     check_leakage([a, b])  # exact-only check passes
     with pytest.raises(LeakageError, match="near-duplicate"):
         check_leakage([a, b], max_phash_distance=4)
+
+
+def test_shards_partition_documents_exactly():
+    from veridoc.splits import parse_shard, shard_of
+    ids = [f"t{t}/{i:02d}" for t in range(10) for i in range(100)]
+    n = 20
+    shards = [[d for d in ids if shard_of(d, n) == k] for k in range(n)]
+    assert sum(len(s) for s in shards) == len(ids)
+    assert len(set().union(*map(set, shards))) == len(ids)
+    assert min(len(s) for s in shards) > 20
+    assert parse_shard("3/20") == (3, 20)
+    with pytest.raises(ValueError):
+        parse_shard("20/20")

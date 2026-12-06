@@ -1,0 +1,115 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T15:03:43+0530",
+    "git_commit": "0ab186e9225c73062c36be8e6fb0b02cf8c6a1e8",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/smoke_vlm.py"
+    ]
+  },
+  "model": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+  "load_seconds": 2.736794959004328,
+  "mlx_peak_memory_gb_after_load": 3.095408648,
+  "mlx_peak_memory_gb": 4.233610324,
+  "process_max_rss_gb": 1.639104512,
+  "seconds_per_call_mean": {
+    "date_crop": 1.47961857495975,
+    "mrz_crop": 3.0939215072750814,
+    "judge_full_page": 32.39133368049928
+  },
+  "n_calls": {
+    "date_crop": 100,
+    "mrz_crop": 40,
+    "judge_full_page": 6
+  },
+  "reading": {
+    "C0_date_exact": {
+      "rate": 1.0,
+      "k": 50,
+      "n": 50
+    },
+    "E0_naive_date_exact": {
+      "rate": 1.0,
+      "k": 50,
+      "n": 50
+    },
+    "C0_mrz_exact": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    },
+    "C0_mrz_check_digits_valid": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    },
+    "E0_careful_mrz_exact": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    },
+    "E0_careful_mrz_check_digits_valid": {
+      "rate": 0.65,
+      "k": 13,
+      "n": 20
+    }
+  },
+  "mrz_examples": [
+    {
+      "kind": "C0",
+      "truth": "C772759751AZE8410191F2109158K1JYV66<<<<<<<10",
+      "read": "C772759751AZE8410191F2109158K1JYV66<<<<<<10"
+    },
+    {
+      "kind": "E0_careful",
+      "truth": "C772759751AZE9210192F2109158K1JYV66<<<<<<<14",
+      "read": "C772759751AZE9210192F2109158K1JYV66<<<<<<14"
+    },
+    {
+      "kind": "C0",
+      "truth": "C067683855AZE0305299M23032118B9044W<<<<<<<80",
+      "read": "C067683855AZE0305299M23032118B9044W<<<<<<80"
+    },
+    {
+      "kind": "E0_careful",
+      "truth": "C067683855AZE0605298M23032118B9044W<<<<<<<80",
+      "read": "C067683855AZE0605298M23032118B9044W<<<<<<80"
+    }
+  ],
+  "judge_answers_smoke_only": [
+    {
+      "doc_id": "alb_id/47",
+      "kind": "C0",
+      "answer": "no"
+    },
+    {
+      "doc_id": "alb_id/47",
+      "kind": "E0_naive",
+      "answer": "no"
+    },
+    {
+      "doc_id": "alb_id/31",
+      "kind": "C0",
+      "answer": "no"
+    },
+    {
+      "doc_id": "alb_id/31",
+      "kind": "E0_naive",
+      "answer": "no"
+    },
+    {
+      "doc_id": "alb_id/68",
+      "kind": "C0",
+      "answer": "no"
+    },
+    {
+      "doc_id": "alb_id/68",
+      "kind": "E0_naive",
+      "answer": "no"
+    }
+  ],
+  "note": "Reading rates are against the intended value. Judge answers are a timing smoke test (n=6), not an accuracy result."
+}

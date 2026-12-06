@@ -10,6 +10,7 @@ Only the three checksum-protected fields are ever compared with printed fields
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 WEIGHTS = (7, 3, 1)
@@ -173,3 +174,21 @@ def _pad(value: str, n: int) -> str:
 def _require_len(value: str, n: int, name: str) -> None:
     if len(value) != n:
         raise ValueError(f"{name} must be {n} characters, got {len(value)}: {value!r}")
+
+
+def repair_filler(line: str, length: int = 44) -> str:
+    """Fix the commonest reader error on fixed-length MRZ lines: one '<' too many or too few.
+
+    The length is fixed by ICAO 9303, so the longest run of '<' is grown or shrunk to fit.
+    This never invents a letter or digit; if anything else was misread, the check digits
+    still fail and validate_td3_line2 says so.
+    """
+    diff = length - len(line)
+    if diff == 0 or "<" not in line:
+        return line
+    runs = [(m.start(), m.end()) for m in re.finditer(r"<+", line)]
+    start, end = max(runs, key=lambda r: r[1] - r[0])
+    if diff < 0 and end - start <= -diff:
+        return line
+    new_run = "<" * (end - start + diff)
+    return line[:start] + new_run + line[end:]

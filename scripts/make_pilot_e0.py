@@ -14,12 +14,10 @@ Writes manifests/pilot_e0.jsonl and results/pilot_e0_quality.json.
 from __future__ import annotations
 
 import json
-import re
 import time
 from collections import defaultdict
 
 import numpy as np
-import pytesseract
 from PIL import Image
 
 from veridoc.artifacts import ROOT, write_result
@@ -27,23 +25,12 @@ from veridoc.edits import mrz_glyphs, replace_mrz_chars, retype_field, rng_for, 
 from veridoc.imageio import canonical_save, load_rgb
 from veridoc.midv import load_templates
 from veridoc.mrz import date_to_yymmdd, parse_td3_line2, replace_fields, validate_td3_line2
+from veridoc.ocr import MRZ_CHARS, engine, norm
+from veridoc.ocr import ocr_box as ocr
 from veridoc.splits import Item, check_leakage
 
 OUT = ROOT / "data" / "pilot"
 FIELD = "birth_date"
-MRZ_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<"
-
-
-def norm(s: str) -> str:
-    return re.sub(r"[^A-Z0-9]", "", s.upper())
-
-
-def ocr(img: Image.Image, box, mrz: bool = False) -> str:
-    b = box.expand(4, *img.size)
-    crop = img.crop((b.x, b.y, b.x + b.w, b.y + b.h)).convert("L")
-    crop = crop.resize((crop.width * 3, crop.height * 3), Image.LANCZOS)
-    cfg = "--psm 7" + (f" -c tessedit_char_whitelist={MRZ_CHARS}" if mrz else "")
-    return pytesseract.image_to_string(crop, config=cfg).strip().replace(" ", "")
 
 
 def outside_change(a: Image.Image, b: Image.Image, mask: Image.Image, margin: int = 16) -> float:
@@ -153,7 +140,7 @@ def main() -> None:
         "n_docs": len(pilot),
         "n_files": {k: sum(r["kind"] == k for r in records) for k in
                     ("C0", "C3", "E0_naive", "E0_careful")},
-        "ocr_engine": f"tesseract {pytesseract.get_tesseract_version()}",
+        "ocr_engine": engine(),
         "checks": summary,
         "seconds_per_edit_mean": {k: float(np.mean(v)) for k, v in secs.items()},
         "note": "OCR rates measure edit legibility AND Tesseract's own error; read them against "
