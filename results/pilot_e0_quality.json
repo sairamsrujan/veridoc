@@ -1,0 +1,90 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T14:54:33+0530",
+    "git_commit": "3ca5f057c8ec00ae1242860cafb9efa405a21216",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/make_pilot_e0.py"
+    ]
+  },
+  "field": "birth_date",
+  "n_docs": 50,
+  "n_files": {
+    "C0": 50,
+    "C3": 50,
+    "E0_naive": 50,
+    "E0_careful": 20
+  },
+  "ocr_engine": "tesseract 5.5.2",
+  "checks": {
+    "C0_ocr_reads_value": {
+      "rate": 0.82,
+      "k": 41,
+      "n": 50
+    },
+    "C3_ocr_reads_value": {
+      "rate": 0.86,
+      "k": 43,
+      "n": 50
+    },
+    "E0_naive_ocr_reads_new": {
+      "rate": 0.86,
+      "k": 43,
+      "n": 50
+    },
+    "E0_naive_ocr_reads_old": {
+      "rate": 0.0,
+      "k": 0,
+      "n": 50
+    },
+    "E0_naive_outside_change_frac": {
+      "mean": 0.0,
+      "max": 0.0,
+      "n": 50
+    },
+    "E0_careful_font_fallback_glyphs": {
+      "mean": 0.0,
+      "max": 0.0,
+      "n": 20
+    },
+    "C0_mrz_ocr_exact": {
+      "rate": 0.1,
+      "k": 2,
+      "n": 20
+    },
+    "C0_mrz_ocr_check_digits_valid": {
+      "rate": 0.1,
+      "k": 2,
+      "n": 20
+    },
+    "E0_careful_mrz_ocr_exact": {
+      "rate": 0.15,
+      "k": 3,
+      "n": 20
+    },
+    "E0_careful_mrz_ocr_check_digits_valid": {
+      "rate": 0.15,
+      "k": 3,
+      "n": 20
+    },
+    "E0_careful_mrz_ocr_birth_date_matches_intended": {
+      "rate": 0.45454545454545453,
+      "k": 5,
+      "n": 11
+    },
+    "C0_mrz_ocr_birth_date_matches_intended": {
+      "rate": 0.875,
+      "k": 7,
+      "n": 8
+    }
+  },
+  "seconds_per_edit_mean": {
+    "C3": 0.012135473380913026,
+    "E0_naive": 0.012398921699932543,
+    "E0_careful_mrz": 0.01618895190076728
+  },
+  "note": "OCR rates measure edit legibility AND Tesseract's own error; read them against the C0 baseline, not as absolute quality."
+}

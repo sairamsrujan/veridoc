@@ -77,3 +77,14 @@ def test_any_single_digit_change_in_a_date_breaks_its_check_digit(pos, new):
         return
     changed = old[:pos] + str(new) + old[pos + 1:]
     assert mrz.check_digit(changed) != mrz.check_digit(old)
+
+
+def test_careful_forger_keeps_issuer_filler_convention():
+    # MIDV grc_passport style: empty optional data with check digit '0' instead of '<'.
+    line = "AP48151996GRC7812042F2411026<<<<<<<<<<<<<<00"
+    assert mrz.validate_td3_line2(line).all_valid
+    forged = mrz.replace_fields(line, birth_date="731204")
+    assert forged[42] == "0"
+    assert mrz.validate_td3_line2(forged).all_valid
+    changed = [i for i, (a, b) in enumerate(zip(line, forged, strict=True)) if a != b]
+    assert all(13 <= i <= 19 or i == 43 for i in changed)

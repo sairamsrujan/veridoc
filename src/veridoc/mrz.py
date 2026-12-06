@@ -132,7 +132,12 @@ def replace_fields(line: str, **changes: str) -> str:
     """
     old = parse_td3_line2(line)
     fields = {**old.__dict__, **changes}
-    return TD3(**fields).line2()
+    new = TD3(**fields).line2()
+    # An empty optional-data field may carry '0' or '<' as its check digit (both value 0).
+    # Keep the issuer's own choice, or the "careful" forger changes a character for nothing.
+    if new[42] in "0<" and line[42] in "0<" and new[28:42] == line[28:42]:
+        new = new[:42] + line[42] + new[43:]
+    return new
 
 
 _MONTHS = {m: i for i, m in enumerate(
