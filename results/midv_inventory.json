@@ -1,0 +1,258 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T14:43:44+0530",
+    "git_commit": null,
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/build_index.py"
+    ]
+  },
+  "n_docs": 1000,
+  "splits": {
+    "train": 602,
+    "val": 197,
+    "test": 201
+  },
+  "source_modes": {
+    "CMYK": 500,
+    "RGB": 500
+  },
+  "n_with_mrz_label": 400,
+  "leakage_check": "passed (group, path, sha256)",
+  "min_phash_distance_across_splits": 0,
+  "pilot_doc_ids": [
+    "alb_id/47",
+    "alb_id/31",
+    "alb_id/68",
+    "alb_id/57",
+    "alb_id/80",
+    "aze_passport/68",
+    "aze_passport/90",
+    "aze_passport/85",
+    "aze_passport/87",
+    "aze_passport/07",
+    "esp_id/01",
+    "esp_id/03",
+    "esp_id/93",
+    "esp_id/27",
+    "esp_id/20",
+    "est_id/53",
+    "est_id/83",
+    "est_id/73",
+    "est_id/94",
+    "est_id/59",
+    "fin_id/21",
+    "fin_id/83",
+    "fin_id/22",
+    "fin_id/91",
+    "fin_id/98",
+    "grc_passport/47",
+    "grc_passport/73",
+    "grc_passport/20",
+    "grc_passport/76",
+    "grc_passport/41",
+    "lva_passport/39",
+    "lva_passport/51",
+    "lva_passport/14",
+    "lva_passport/97",
+    "lva_passport/32",
+    "rus_internalpassport/86",
+    "rus_internalpassport/72",
+    "rus_internalpassport/99",
+    "rus_internalpassport/31",
+    "rus_internalpassport/62",
+    "srb_passport/01",
+    "srb_passport/49",
+    "srb_passport/70",
+    "srb_passport/77",
+    "srb_passport/34",
+    "svk_id/58",
+    "svk_id/36",
+    "svk_id/08",
+    "svk_id/17",
+    "svk_id/37"
+  ],
+  "mrz_printed_conflicts": [
+    {
+      "doc_id": "aze_passport/29",
+      "field": "birth_date"
+    },
+    {
+      "doc_id": "aze_passport/32",
+      "field": "birth_date"
+    },
+    {
+      "doc_id": "aze_passport/63",
+      "field": "birth_date"
+    },
+    {
+      "doc_id": "grc_passport/40",
+      "field": "expiry_date"
+    },
+    {
+      "doc_id": "grc_passport/91",
+      "field": "expiry_date"
+    }
+  ],
+  "per_type": {
+    "alb_id": {
+      "n_docs": 100,
+      "splits": {
+        "train": 61,
+        "val": 23,
+        "test": 16
+      },
+      "source_modes": {
+        "CMYK": 100
+      },
+      "n_with_mrz_label": 0
+    },
+    "aze_passport": {
+      "n_docs": 100,
+      "splits": {
+        "train": 63,
+        "test": 17,
+        "val": 20
+      },
+      "source_modes": {
+        "CMYK": 100
+      },
+      "n_with_mrz_label": 100,
+      "n_mrz_check_digits_valid": 100,
+      "n_mrz_check_digits_invalid": 0,
+      "n_mrz_unparseable": 0,
+      "n_mrz_document_number_matches_printed": 100,
+      "n_mrz_document_number_differs_from_printed": 0,
+      "n_mrz_birth_date_matches_printed": 97,
+      "n_mrz_birth_date_differs_from_printed": 3,
+      "n_mrz_expiry_date_matches_printed": 100,
+      "n_mrz_expiry_date_differs_from_printed": 0
+    },
+    "esp_id": {
+      "n_docs": 100,
+      "splits": {
+        "test": 19,
+        "train": 66,
+        "val": 15
+      },
+      "source_modes": {
+        "CMYK": 100
+      },
+      "n_with_mrz_label": 0
+    },
+    "est_id": {
+      "n_docs": 100,
+      "splits": {
+        "val": 23,
+        "train": 58,
+        "test": 19
+      },
+      "source_modes": {
+        "CMYK": 100
+      },
+      "n_with_mrz_label": 0
+    },
+    "fin_id": {
+      "n_docs": 100,
+      "splits": {
+        "train": 59,
+        "test": 21,
+        "val": 20
+      },
+      "source_modes": {
+        "CMYK": 100
+      },
+      "n_with_mrz_label": 0
+    },
+    "grc_passport": {
+      "n_docs": 100,
+      "splits": {
+        "train": 57,
+        "val": 24,
+        "test": 19
+      },
+      "source_modes": {
+        "RGB": 100
+      },
+      "n_with_mrz_label": 100,
+      "n_mrz_check_digits_valid": 100,
+      "n_mrz_check_digits_invalid": 0,
+      "n_mrz_unparseable": 0,
+      "n_mrz_document_number_matches_printed": 100,
+      "n_mrz_document_number_differs_from_printed": 0,
+      "n_mrz_birth_date_matches_printed": 100,
+      "n_mrz_birth_date_differs_from_printed": 0,
+      "n_mrz_expiry_date_matches_printed": 98,
+      "n_mrz_expiry_date_differs_from_printed": 2
+    },
+    "lva_passport": {
+      "n_docs": 100,
+      "splits": {
+        "train": 62,
+        "val": 17,
+        "test": 21
+      },
+      "source_modes": {
+        "RGB": 100
+      },
+      "n_with_mrz_label": 100,
+      "n_mrz_check_digits_valid": 100,
+      "n_mrz_check_digits_invalid": 0,
+      "n_mrz_unparseable": 0,
+      "n_mrz_document_number_matches_printed": 99,
+      "n_mrz_document_number_differs_from_printed": 0,
+      "n_mrz_birth_date_matches_printed": 100,
+      "n_mrz_birth_date_differs_from_printed": 0,
+      "n_mrz_expiry_date_matches_printed": 100,
+      "n_mrz_expiry_date_differs_from_printed": 0
+    },
+    "rus_internalpassport": {
+      "n_docs": 100,
+      "splits": {
+        "train": 58,
+        "test": 25,
+        "val": 17
+      },
+      "source_modes": {
+        "RGB": 100
+      },
+      "n_with_mrz_label": 0
+    },
+    "srb_passport": {
+      "n_docs": 100,
+      "splits": {
+        "test": 25,
+        "train": 57,
+        "val": 18
+      },
+      "source_modes": {
+        "RGB": 100
+      },
+      "n_with_mrz_label": 100,
+      "n_mrz_check_digits_valid": 100,
+      "n_mrz_check_digits_invalid": 0,
+      "n_mrz_unparseable": 0,
+      "n_mrz_document_number_matches_printed": 100,
+      "n_mrz_document_number_differs_from_printed": 0,
+      "n_mrz_birth_date_matches_printed": 100,
+      "n_mrz_birth_date_differs_from_printed": 0,
+      "n_mrz_expiry_date_matches_printed": 100,
+      "n_mrz_expiry_date_differs_from_printed": 0
+    },
+    "svk_id": {
+      "n_docs": 100,
+      "splits": {
+        "test": 19,
+        "val": 20,
+        "train": 61
+      },
+      "source_modes": {
+        "RGB": 100
+      },
+      "n_with_mrz_label": 0
+    }
+  }
+}
