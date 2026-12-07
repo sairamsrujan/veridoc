@@ -9,8 +9,8 @@
 | **Author** | _(your name)_ |
 | **Status** | **Plan only. Nothing in v3 has been run.** Every v3 result is `NOT YET MEASURED`. |
 | **Decision** | **GO, but narrowed and time-boxed.** The v2 proposal as written is a **NO-GO** (reasons in [§2](#2-verdict-go-or-no-go)). |
-| **Replaces** | The v2 proposal, kept unchanged as `VERIDOC_v2_proposal_2026-12-06.md`. |
-| **Prior work** | VeriDoc v1 (Jul–Sep 2026). `VERIDOC_v1_archive_2026-09-20.md` is the only source for v1 numbers. |
+| **Replaces** | The v2 proposal (kept unchanged by the author; not in the public repository). |
+| **Prior work** | VeriDoc v1 (Jul–Sep 2026). Its archived plan (kept by the author; not in the public repository) is the only source for v1 numbers. |
 
 ---
 
@@ -561,7 +561,7 @@ Working rule from v1: **one phase at a time.** Do not ask an AI to generate the 
 
 ## Appendix A — v1 results that survived audit
 
-Quoted from `VERIDOC_v1_archive_2026-09-20.md` §9. Measured July–August 2026 on an Apple M4 laptop unless noted. **The artifacts were deleted with the v1 tree; re-measure before citing as current.**
+Quoted from the v1 archive §9 (kept by the author; not in the public repository). Measured July–August 2026 on an Apple M4 laptop unless noted. **The artifacts were deleted with the v1 tree; re-measure before citing as current.**
 
 | Metric | Value | Protocol |
 |---|---|---|
