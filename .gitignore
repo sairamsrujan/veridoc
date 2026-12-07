@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 # DocTamper must never be copied into the repo
 **/DocTamper*/
+logs/
+third_party/

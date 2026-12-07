@@ -1,0 +1,69 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-06T15:24:53+0530",
+    "git_commit": "a4a73aa7e27973678ecb536098a3960cad0d7f57",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/pilot_e1.py",
+      "finish"
+    ]
+  },
+  "editor": "FLUX.2 [klein] 4B, mflux 4-bit, local Mac",
+  "field": "birth_date",
+  "n_docs": 2,
+  "ocr_engine": "tesseract 5.5.2",
+  "checks": {
+    "E1_ocr_reads_new": {
+      "rate": 1.0,
+      "k": 2,
+      "n": 2
+    },
+    "E1_ocr_reads_old": {
+      "rate": 0.0,
+      "k": 0,
+      "n": 2
+    },
+    "C1_ocr_reads_old": {
+      "rate": 1.0,
+      "k": 2,
+      "n": 2
+    },
+    "C0_ocr_reads_old": {
+      "rate": 1.0,
+      "k": 2,
+      "n": 2
+    },
+    "k2_auto_pass": {
+      "rate": 1.0,
+      "k": 2,
+      "n": 2
+    }
+  },
+  "mean_abs_drift_levels": {
+    "E1_outside_field_inside_crop": 16.056446775995795,
+    "C1_inside_crop": 15.901168823242188
+  },
+  "k2_rule": "K2 fails if fewer than half of the pilot edits pass. Auto pass = Tesseract reads the intended new value in the field box; read it against the C0 OCR baseline, and confirm with the visual contact sheet.",
+  "run": {
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "machine": "arm64",
+    "steps": 4,
+    "n_jobs": 2,
+    "load_seconds": 1.3148774579967721,
+    "seconds_per_image_mean": 76.4194417712497,
+    "seconds_per_image_first": 70.02380970800004,
+    "seconds_per_image_mean_excl_first": 78.55131912566624,
+    "mlx_peak_memory_gb": 5.067736328,
+    "process_max_rss_gb": 2.543648768,
+    "edit_sizes": [
+      [
+        512,
+        512
+      ]
+    ]
+  }
+}

@@ -24,20 +24,41 @@ from mflux.models.common.resolution.config_resolution import ConfigResolution
 from mflux.models.flux2.variants import Flux2KleinEdit
 
 ROOT = Path(__file__).resolve().parents[1]
-FLUX = ROOT / "data" / "pilot" / "flux"
 DEFAULT = "flux2-klein-4b"
+
+
+def write_stats(flux: Path, extra: dict) -> dict:
+    """Summarise every timing ever logged in <dir>/timings.jsonl (survives interruptions)."""
+    rows = [json.loads(x) for x in (flux / "timings.jsonl").read_text().splitlines()]
+    secs = [r["seconds"] for r in rows]
+    stats = {**extra, "n_images_timed": len(secs),
+             "seconds_per_image_mean": sum(secs) / len(secs),
+             "seconds_per_image_median": sorted(secs)[len(secs) // 2],
+             "seconds_per_image_max": max(secs),
+             "mlx_peak_memory_gb_max": max(r["peak_gb"] for r in rows)}
+    (flux / "run_stats.json").write_text(json.dumps(stats, indent=1))
+    return stats
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", required=True)
+    ap.add_argument("--dir", type=Path, default=ROOT / "data" / "pilot" / "flux",
+                    help="folder with jobs.json and in/; outputs go to out/")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--steps", type=int, default=4)
+    ap.add_argument("--skip-existing", action="store_true",
+                    help="resume an interrupted run; timings then cover only the new jobs")
     args = ap.parse_args()
+    FLUX = args.dir
 
     jobs = json.loads((FLUX / "jobs.json").read_text())
     if args.limit:
         jobs = jobs[:args.limit]
+    n_total = len(jobs)
+    if args.skip_existing:
+        jobs = [j for j in jobs if not all(
+            (FLUX / "out" / k / f"{j['name']}.png").exists() for k in ("edit", "null"))]
     family = tuple(k for k in AVAILABLE_MODELS if k.startswith("flux2-") and k != DEFAULT)
     config = ConfigResolution.resolve_restricted(DEFAULT, DEFAULT, model_path=args.model_path,
                                                  extra_keys=family, base_model=None)
@@ -59,21 +80,19 @@ def main() -> None:
                                          scheduler="flow_match_euler_discrete")
             image.save(path=str(out), export_json_metadata=False)
             secs[kind].append(time.perf_counter() - t0)
+            with (FLUX / "timings.jsonl").open("a") as fh:
+                fh.write(json.dumps({"name": job["name"], "kind": kind,
+                                     "seconds": secs[kind][-1],
+                                     "peak_gb": mx.get_peak_memory() / 1e9,
+                                     "edit_size": job["edit_size"]}) + "\n")
         print(f"{i + 1}/{len(jobs)} {job['name']} edit {secs['edit'][-1]:.1f}s "
               f"null {secs['null'][-1]:.1f}s peak {mx.get_peak_memory() / 1e9:.2f} GB", flush=True)
 
-    all_s = secs["edit"] + secs["null"]
-    stats = {
+    stats = write_stats(FLUX, {
         "mflux": version("mflux"), "mlx": version("mlx"), "machine": platform.machine(),
-        "steps": args.steps, "n_jobs": len(jobs), "load_seconds": load_s,
-        "seconds_per_image_mean": sum(all_s) / len(all_s),
-        "seconds_per_image_first": all_s[0],
-        "seconds_per_image_mean_excl_first": (sum(all_s) - all_s[0]) / max(1, len(all_s) - 1),
-        "mlx_peak_memory_gb": mx.get_peak_memory() / 1e9,
-        "process_max_rss_gb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9,
-        "edit_sizes": sorted({tuple(j["edit_size"]) for j in jobs}),
-    }
-    (FLUX / "run_stats.json").write_text(json.dumps(stats, indent=1))
+        "steps": args.steps, "n_jobs": n_total, "load_seconds_last_run": load_s,
+        "process_max_rss_gb_last_run": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9,
+    })
     print(json.dumps(stats, indent=1))
 
 
