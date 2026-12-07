@@ -24,11 +24,12 @@ from PIL import Image
 
 from veridoc.artifacts import ROOT, write_result
 from veridoc.detectors import d6_score, field_window, score_d0
-from veridoc.evaluation import evaluate
+from veridoc.evaluation import evaluate, strip_prefix
 from veridoc.midv import load_templates
 
 SCORES = ROOT / "results" / "scores"
-MANIFESTS = ("corpus_classical.jsonl", "corpus_E1.jsonl", "corpus_E2.jsonl")
+MANIFESTS = ("corpus_classical.jsonl", "corpus_E1.jsonl", "corpus_E2.jsonl",
+             "corpus_laundered.jsonl")
 
 
 def corpus_rows(splits: tuple[str, ...] = ("train", "val", "test")) -> list[dict]:
@@ -200,9 +201,17 @@ def cmd_vlm(args) -> None:
 def cmd_evaluate(args) -> None:
     summary = {}
     for p in sorted(SCORES.glob("*.jsonl")):
-        rows = [json.loads(x) for x in p.read_text().splitlines()]
+        all_rows = [json.loads(x) for x in p.read_text().splitlines()]
+        rows = [r for r in all_rows if not r["kind"].startswith("R_")]
         res = evaluate(rows, target_fpr=args.fpr, n_boot=args.boot)
         write_result(f"eval_{p.stem}", res)
+        laundered = strip_prefix(all_rows, "R_")
+        if any(r["split"] == "test" for r in laundered):
+            res_l = evaluate(laundered, target_fpr=args.fpr, n_boot=args.boot)
+            write_result(f"eval_{p.stem}_laundered", res_l)
+            summary[f"{p.stem}_laundered"] = {
+                "edits": {k: {m: v.get(m) for m in ("auc_vs_original", "auc_vs_null", "eri")}
+                          for k, v in res_l["edits"].items()}}
         summary[p.stem] = {
             "threshold_fpr_on_val_originals": args.fpr,
             "edits": {k: {m: v.get(m) for m in ("auc_vs_original", "auc_vs_null", "eri",

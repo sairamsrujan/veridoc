@@ -1,0 +1,86 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-07T21:54:12+0530",
+    "git_commit": "dd1bf724a7d3e1078340aab65bfb8658375bc183",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/score.py",
+      "evaluate",
+      "--boot",
+      "200"
+    ]
+  },
+  "D0_ela_laundered": {
+    "edits": {
+      "E0_careful": {
+        "auc_vs_original": 0.5972222222222222,
+        "auc_vs_null": 0.4288194444444444,
+        "eri": 0.1684027777777778
+      },
+      "E0_naive": {
+        "auc_vs_original": 0.5452777777777778,
+        "auc_vs_null": 0.5294444444444445,
+        "eri": 0.015833333333333255
+      }
+    }
+  },
+  "D0_ela": {
+    "threshold_fpr_on_val_originals": 0.05,
+    "edits": {
+      "E0_careful": {
+        "auc_vs_original": 0.3993055555555555,
+        "auc_vs_null": 0.5173611111111112,
+        "eri": -0.11805555555555564,
+        "flag_rate": 0.20833333333333334
+      },
+      "E0_naive": {
+        "auc_vs_original": 0.4725000000000001,
+        "auc_vs_null": 0.5051388888888889,
+        "eri": -0.03263888888888883,
+        "flag_rate": 0.08333333333333333
+      }
+    },
+    "controls_flag_rate": {
+      "C0": 0.08333333333333333,
+      "C3": 0.08333333333333333
+    }
+  },
+  "D0_noise_laundered": {
+    "edits": {
+      "E0_careful": {
+        "auc_vs_original": 0.4791666666666667,
+        "auc_vs_null": 0.49479166666666663,
+        "eri": -0.015624999999999944
+      },
+      "E0_naive": {
+        "auc_vs_original": 0.4658333333333333,
+        "auc_vs_null": 0.46194444444444444,
+        "eri": 0.003888888888888886
+      }
+    }
+  },
+  "D0_noise": {
+    "threshold_fpr_on_val_originals": 0.05,
+    "edits": {
+      "E0_careful": {
+        "auc_vs_original": 0.3958333333333333,
+        "auc_vs_null": 0.46875,
+        "eri": -0.07291666666666669,
+        "flag_rate": 0.25
+      },
+      "E0_naive": {
+        "auc_vs_original": 0.4366666666666667,
+        "auc_vs_null": 0.49027777777777776,
+        "eri": -0.053611111111111054,
+        "flag_rate": 0.1
+      }
+    },
+    "controls_flag_rate": {
+      "C0": 0.1,
+      "C3": 0.1
+    }
+  }
+}

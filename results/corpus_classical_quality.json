@@ -1,0 +1,44 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-07T21:49:29+0530",
+    "git_commit": "dd1bf724a7d3e1078340aab65bfb8658375bc183",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/corpus.py",
+      "classical"
+    ]
+  },
+  "n_docs": 200,
+  "n_files": 680,
+  "ocr_engine": "tesseract 5.5.2",
+  "checks": {
+    "C0_ocr_reads_intended": {
+      "rate": 0.845,
+      "k": 169,
+      "n": 200
+    },
+    "C3_ocr_reads_intended": {
+      "rate": 0.845,
+      "k": 169,
+      "n": 200
+    },
+    "E0_naive_ocr_reads_intended": {
+      "rate": 0.855,
+      "k": 171,
+      "n": 200
+    },
+    "E0_careful_ocr_reads_intended": {
+      "rate": 0.7375,
+      "k": 59,
+      "n": 80
+    },
+    "E0_careful_font_fallback_glyphs": {
+      "mean": 0.0,
+      "max": 0.0,
+      "n": 80
+    }
+  }
+}

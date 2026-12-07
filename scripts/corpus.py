@@ -6,6 +6,7 @@
   ai-prepare --editor E1     crops + jobs.json for the editor (reuses pilot outputs)
   (run the editor)           scripts/flux_run.py / scripts/qwen21_run.py --dir data/corpus/ai/E1
   ai-finish  --editor E1     paste back, careful MRZ, OCR gate   -> manifests/corpus_E1.jsonl
+  launder                    simulated re-photographing of every val/test image (kind R_*)
 
 Every image goes through veridoc.imageio.canonical_save. Masks are PNG next to the images.
 """
@@ -209,6 +210,29 @@ def cmd_ai_finish(args) -> None:
     print(json.dumps(_summary(checks), indent=1), "missing:", missing)
 
 
+def cmd_launder(args) -> None:
+    from veridoc.launder import recapture
+
+    rows = []
+    for name in ("corpus_classical.jsonl", "corpus_E1.jsonl", "corpus_E2.jsonl"):
+        p = MAN / name
+        if p.exists():
+            rows += [json.loads(x) for x in p.read_text().splitlines()]
+    records = []
+    for r in rows:
+        if r["split"] not in ("val", "test"):
+            continue
+        img = Image.open(ROOT / r["path"]).convert("RGB")
+        out, params = recapture(img, f"{r['kind']}/{r['group']}")
+        path = DATA / f"R_{r['kind']}" / Path(r["path"]).name
+        sha = canonical_save(out, path)
+        records.append({**{k: v for k, v in r.items() if k not in ("path", "sha256", "mask")},
+                        "kind": f"R_{r['kind']}", "path": str(path.relative_to(ROOT)),
+                        "sha256": sha, "recapture": params, "source_path": r["path"]})
+    _write(records, MAN / "corpus_laundered.jsonl")
+    print(len(records), "laundered images")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -217,9 +241,10 @@ if __name__ == "__main__":
     s.add_argument("--val", type=int, default=6)
     s.add_argument("--test", type=int, default=6)
     sub.add_parser("classical")
+    sub.add_parser("launder")
     for name in ("ai-prepare", "ai-finish"):
         s = sub.add_parser(name)
         s.add_argument("--editor", choices=sorted(EDITORS), required=True)
     a = ap.parse_args()
     {"select": cmd_select, "classical": cmd_classical, "ai-prepare": cmd_ai_prepare,
-     "ai-finish": cmd_ai_finish}[a.cmd](a)
+     "ai-finish": cmd_ai_finish, "launder": cmd_launder}[a.cmd](a)

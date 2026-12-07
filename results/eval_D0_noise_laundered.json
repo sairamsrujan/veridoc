@@ -1,0 +1,93 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-07T21:54:12+0530",
+    "git_commit": "dd1bf724a7d3e1078340aab65bfb8658375bc183",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/score.py",
+      "evaluate",
+      "--boot",
+      "200"
+    ]
+  },
+  "target_fpr": 0.05,
+  "n_val_originals": 60,
+  "edits": {
+    "E0_careful": {
+      "n": 24,
+      "flag_rate": 0.0,
+      "auc_vs_original": 0.4791666666666667,
+      "auc_vs_original_ci": {
+        "point": 0.4791666666666667,
+        "ci_low": 0.39921874999999996,
+        "ci_high": 0.5590277777777778,
+        "n_resamples_used": 200,
+        "n_groups": 24
+      },
+      "n_pairs_vs_original": 24,
+      "auc_vs_null": 0.49479166666666663,
+      "auc_vs_null_ci": {
+        "point": 0.49479166666666663,
+        "ci_low": 0.42703993055555556,
+        "ci_high": 0.548654513888889,
+        "n_resamples_used": 200,
+        "n_groups": 24
+      },
+      "n_pairs_vs_null": 24,
+      "matched_control": "C3",
+      "eri": -0.015624999999999944,
+      "eri_ci": {
+        "point": -0.015624999999999944,
+        "ci_low": -0.0873263888888889,
+        "ci_high": 0.05746527777777789,
+        "n_resamples_used": 200,
+        "n_groups": 24
+      }
+    },
+    "E0_naive": {
+      "n": 60,
+      "flag_rate": 0.03333333333333333,
+      "auc_vs_original": 0.4658333333333333,
+      "auc_vs_original_ci": {
+        "point": 0.4658333333333333,
+        "ci_low": 0.4132638888888889,
+        "ci_high": 0.4976666666666667,
+        "n_resamples_used": 200,
+        "n_groups": 60
+      },
+      "n_pairs_vs_original": 60,
+      "auc_vs_null": 0.46194444444444444,
+      "auc_vs_null_ci": {
+        "point": 0.46194444444444444,
+        "ci_low": 0.4171944444444444,
+        "ci_high": 0.5011249999999999,
+        "n_resamples_used": 200,
+        "n_groups": 60
+      },
+      "n_pairs_vs_null": 60,
+      "matched_control": "C3",
+      "eri": 0.003888888888888886,
+      "eri_ci": {
+        "point": 0.003888888888888886,
+        "ci_low": -0.03334027777777777,
+        "ci_high": 0.04416666666666663,
+        "n_resamples_used": 200,
+        "n_groups": 60
+      }
+    }
+  },
+  "controls": {
+    "C0": {
+      "n": 60,
+      "flag_rate": 0.016666666666666666
+    },
+    "C3": {
+      "n": 60,
+      "flag_rate": 0.03333333333333333
+    }
+  },
+  "threshold": 2.7788827419281006
+}

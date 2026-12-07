@@ -67,3 +67,23 @@ def test_evaluate_semantic_detector_has_low_eri():
     e = res["edits"]["E1_edit"]
     assert abs(e["eri"]) < 0.1
     assert res["controls"]["C1_E1"]["flag_rate"] < 0.2
+
+
+def test_recapture_is_deterministic_same_size_and_changes_pixels():
+    from veridoc.launder import recapture
+    rng = np.random.default_rng(1)
+    img = Image.fromarray(rng.integers(0, 255, (120, 200, 3), dtype=np.uint8))
+    a, pa = recapture(img, "x/1")
+    b, _ = recapture(img, "x/1")
+    _, pc = recapture(img, "x/2")
+    assert a.size == img.size
+    assert np.array_equal(np.asarray(a), np.asarray(b))
+    assert pa != pc
+    assert np.abs(np.asarray(a, int) - np.asarray(img, int)).mean() > 5
+
+
+def test_evaluate_handles_laundered_kinds_by_prefix():
+    rows = [dict(r, kind="R_" + r["kind"]) for r in _rows(2.0, 0.0)]
+    from veridoc.evaluation import strip_prefix
+    res = evaluate(strip_prefix(rows, "R_"), n_boot=100)
+    assert "E1_edit" in res["edits"]

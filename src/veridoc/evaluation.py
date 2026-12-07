@@ -98,3 +98,8 @@ def _eri_ci(test: list[dict], kind: str, ctrl: str, n_boot: int, seed: int) -> d
         return a1 - a2
 
     return paired_bootstrap(stat, groups, n_resamples=n_boot, seed=seed)
+
+
+def strip_prefix(rows: list[dict], prefix: str) -> list[dict]:
+    """Keep rows whose kind starts with `prefix` and drop it (e.g. laundered 'R_E1_edit')."""
+    return [dict(r, kind=r["kind"][len(prefix):]) for r in rows if r["kind"].startswith(prefix)]
