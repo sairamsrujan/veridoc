@@ -1,0 +1,121 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-08T18:37:12+0530",
+    "git_commit": "2f894cd1adfe7aa166dc1dac1f49fe34992a8ea8",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/feasibility.py"
+    ]
+  },
+  "sources": [
+    "midv_inventory",
+    "pilot_e0_quality",
+    "pilot_e1_quality",
+    "smoke_vlm",
+    "edit_check_pilot_e1",
+    "smoke_dino"
+  ],
+  "data": {
+    "n_docs": 1000,
+    "n_mrz_passports": 400,
+    "n_mrz_printed_conflicts": 5
+  },
+  "E0_classical": {
+    "ocr_reads_new": {
+      "rate": 0.86,
+      "k": 43,
+      "n": 50
+    },
+    "ocr_baseline_on_originals": {
+      "rate": 0.82,
+      "k": 41,
+      "n": 50
+    },
+    "seconds_per_edit": {
+      "C3": 0.012135473380913026,
+      "E0_naive": 0.012398921699932543,
+      "E0_careful_mrz": 0.01618895190076728
+    }
+  },
+  "E1_flux_klein_mac": {
+    "k2_tesseract_reads_new": {
+      "rate": 0.66,
+      "k": 33,
+      "n": 50
+    },
+    "k2_vlm_edit_applied": {
+      "n_edits": 50,
+      "counts": {
+        "applied": 38,
+        "unchanged": 7,
+        "other": 5
+      },
+      "applied_rate": 0.76
+    },
+    "k2_verdict": "pass",
+    "seconds_per_image_mean": 99.09196624684999,
+    "n_images_timed": 40,
+    "mlx_peak_memory_gb": 5.07,
+    "fits_16gb_mac": true,
+    "mac_hours_per_editor": {
+      "600_docs": 33.030655415616664,
+      "200_docs": 11.010218471872221
+    },
+    "formula": "docs x 2 generated images x mean seconds/image",
+    "k3_note": "the 600-doc plan would need the hours above per editor on one Mac; the corpus was shrunk to the measured budget (K3: shrink the corpus, never the protocol)"
+  },
+  "corpus_docs_chosen": 200,
+  "D5_vlm_qwen3vl4b": {
+    "mlx_peak_memory_gb": 4.233610324,
+    "seconds_per_call": {
+      "date_crop": 1.47961857495975,
+      "mrz_crop": 3.0939215072750814,
+      "judge_full_page": 32.39133368049928
+    },
+    "reading": {
+      "C0_date_exact": {
+        "rate": 1.0,
+        "k": 50,
+        "n": 50
+      },
+      "E0_naive_date_exact": {
+        "rate": 1.0,
+        "k": 50,
+        "n": 50
+      },
+      "C0_mrz_exact": {
+        "rate": 0.65,
+        "k": 13,
+        "n": 20
+      },
+      "C0_mrz_check_digits_valid": {
+        "rate": 0.65,
+        "k": 13,
+        "n": 20
+      },
+      "E0_careful_mrz_exact": {
+        "rate": 0.65,
+        "k": 13,
+        "n": 20
+      },
+      "E0_careful_mrz_check_digits_valid": {
+        "rate": 0.65,
+        "k": 13,
+        "n": 20
+      }
+    }
+  },
+  "D4_dinov2": {
+    "facebook/dinov2-small": {
+      "seconds_per_image_page": 0.02161535441174398,
+      "seconds_per_image_crop": 0.016254170341177515
+    },
+    "facebook/dinov2-base": {
+      "seconds_per_image_page": 0.056784600982320944,
+      "seconds_per_image_crop": 0.05166525612354128
+    }
+  }
+}

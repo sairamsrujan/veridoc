@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import json
 
-from veridoc.artifacts import RESULTS, write_result
+from veridoc.artifacts import RESULTS, ROOT, write_result
 
-TARGET_DOCS = 600            # VERIDOC.md §6.6 target
-AI_IMAGES_PER_DOC = 3        # per editor: naive edit, careful edit, null edit (§6.2-6.3)
+PLAN_DOCS = 600              # VERIDOC.md §6.6 first target, before the pilot measured cost
+GENERATED_PER_DOC = 2        # per editor: one edit + one null edit are generated; the careful
+                             # variant reuses the edited page and only rewrites the MRZ
 MAC_RAM_GB = 16
 NYM = "NOT YET MEASURED"
 
@@ -27,6 +28,7 @@ def main() -> None:
     vlm, dino = load("smoke_vlm"), load("smoke_dino")
     out: dict = {"sources": [n for n, d in (("midv_inventory", inv), ("pilot_e0_quality", e0),
                                             ("pilot_e1_quality", e1), ("smoke_vlm", vlm),
+                                            ("edit_check_pilot_e1", load("edit_check_pilot_e1")),
                                             ("smoke_dino", dino)) if d]}
     out["data"] = {"n_docs": inv["n_docs"], "n_mrz_passports": inv["n_with_mrz_label"],
                    "n_mrz_printed_conflicts": len(inv["mrz_printed_conflicts"])} if inv else NYM
@@ -35,22 +37,33 @@ def main() -> None:
         "ocr_baseline_on_originals": e0["checks"]["C0_ocr_reads_value"],
         "seconds_per_edit": e0["seconds_per_edit_mean"],
     } if e0 else NYM
+    chk = load("edit_check_pilot_e1")
+    corpus = ROOT / "manifests" / "corpus.json"
+    n_corpus = json.loads(corpus.read_text())["n_docs"] if corpus.exists() else None
     if e1:
-        s = e1["run"]["seconds_per_image_mean_excl_first"]
-        n_img = TARGET_DOCS * AI_IMAGES_PER_DOC
+        s = e1["run"]["seconds_per_image_mean"]
         k2 = e1["checks"]["k2_auto_pass"]
+        peak = e1["run"]["mlx_peak_memory_gb_max"]
+        hours = {f"{n}_docs": n * GENERATED_PER_DOC * s / 3600
+                 for n in (PLAN_DOCS, n_corpus) if n}
         out["E1_flux_klein_mac"] = {
-            "k2_auto_pass": k2,
-            "k2_auto_verdict": "pass" if k2["rate"] >= 0.5 else "fail",
-            "seconds_per_image": s,
-            "mlx_peak_memory_gb": e1["run"]["mlx_peak_memory_gb"],
-            "fits_16gb_mac": e1["run"]["mlx_peak_memory_gb"] < MAC_RAM_GB * 0.8,
-            "target_images": n_img,
-            "target_mac_hours": n_img * s / 3600,
-            "formula": f"{TARGET_DOCS} docs x {AI_IMAGES_PER_DOC} AI images x seconds/image",
+            "k2_tesseract_reads_new": k2,
+            "k2_vlm_edit_applied": ({k: chk[k] for k in ("n_edits", "counts", "applied_rate")}
+                                    if chk else NYM),
+            "k2_verdict": "pass" if k2["rate"] >= 0.5 else "fail",
+            "seconds_per_image_mean": s,
+            "n_images_timed": e1["run"]["n_images_timed"],
+            "mlx_peak_memory_gb": peak,
+            "fits_16gb_mac": peak < MAC_RAM_GB * 0.8,
+            "mac_hours_per_editor": hours,
+            "formula": f"docs x {GENERATED_PER_DOC} generated images x mean seconds/image",
+            "k3_note": ("the 600-doc plan would need the hours above per editor on one Mac; "
+                        "the corpus was shrunk to the measured budget (K3: shrink the corpus, "
+                        "never the protocol)"),
         }
     else:
         out["E1_flux_klein_mac"] = NYM
+    out["corpus_docs_chosen"] = n_corpus if n_corpus else NYM
     out["D5_vlm_qwen3vl4b"] = {
         "mlx_peak_memory_gb": vlm["mlx_peak_memory_gb"],
         "seconds_per_call": vlm["seconds_per_call_mean"],
