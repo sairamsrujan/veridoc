@@ -1,16 +1,14 @@
 {
   "_provenance": {
-    "written_at": "2026-12-07T21:54:07+0530",
-    "git_commit": "dd1bf724a7d3e1078340aab65bfb8658375bc183",
+    "written_at": "2026-12-08T18:35:42+0530",
+    "git_commit": "8868b15b78b8c56ec58958e2cb09c29ce034acdd",
     "git_dirty": true,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "machine": "arm64",
     "argv": [
       "scripts/score.py",
-      "evaluate",
-      "--boot",
-      "200"
+      "evaluate"
     ]
   },
   "target_fpr": 0.05,
@@ -22,18 +20,18 @@
       "auc_vs_original": 0.3993055555555555,
       "auc_vs_original_ci": {
         "point": 0.3993055555555555,
-        "ci_low": 0.2898003472222222,
-        "ci_high": 0.4724826388888889,
-        "n_resamples_used": 200,
+        "ci_low": 0.29335937500000003,
+        "ci_high": 0.4722222222222222,
+        "n_resamples_used": 1000,
         "n_groups": 24
       },
       "n_pairs_vs_original": 24,
       "auc_vs_null": 0.5173611111111112,
       "auc_vs_null_ci": {
         "point": 0.5173611111111112,
-        "ci_low": 0.4756944444444444,
-        "ci_high": 0.5746961805555556,
-        "n_resamples_used": 200,
+        "ci_low": 0.4791232638888889,
+        "ci_high": 0.5694444444444444,
+        "n_resamples_used": 1000,
         "n_groups": 24
       },
       "n_pairs_vs_null": 24,
@@ -41,9 +39,9 @@
       "eri": -0.11805555555555564,
       "eri_ci": {
         "point": -0.11805555555555564,
-        "ci_low": -0.2640624999999999,
-        "ci_high": -0.031206597222222212,
-        "n_resamples_used": 200,
+        "ci_low": -0.24999999999999994,
+        "ci_high": -0.03645833333333337,
+        "n_resamples_used": 1000,
         "n_groups": 24
       }
     },
@@ -53,18 +51,18 @@
       "auc_vs_original": 0.4725000000000001,
       "auc_vs_original_ci": {
         "point": 0.4725000000000001,
-        "ci_low": 0.43977083333333333,
-        "ci_high": 0.4975069444444445,
-        "n_resamples_used": 200,
+        "ci_low": 0.43388888888888894,
+        "ci_high": 0.49668055555555546,
+        "n_resamples_used": 1000,
         "n_groups": 60
       },
       "n_pairs_vs_original": 60,
       "auc_vs_null": 0.5051388888888889,
       "auc_vs_null_ci": {
         "point": 0.5051388888888889,
-        "ci_low": 0.48875,
-        "ci_high": 0.5193125000000001,
-        "n_resamples_used": 200,
+        "ci_low": 0.48999305555555556,
+        "ci_high": 0.5195868055555556,
+        "n_resamples_used": 1000,
         "n_groups": 60
       },
       "n_pairs_vs_null": 60,
@@ -72,9 +70,9 @@
       "eri": -0.03263888888888883,
       "eri_ci": {
         "point": -0.03263888888888883,
-        "ci_low": -0.06792013888888884,
-        "ci_high": -0.011385416666666618,
-        "n_resamples_used": 200,
+        "ci_low": -0.07029513888888889,
+        "ci_high": -0.010416666666666626,
+        "n_resamples_used": 1000,
         "n_groups": 60
       }
     }
@@ -89,5 +87,6 @@
       "flag_rate": 0.08333333333333333
     }
   },
-  "threshold": 2.4827277660369873
+  "threshold": 2.4827277660369873,
+  "failed_edits_dropped": {}
 }

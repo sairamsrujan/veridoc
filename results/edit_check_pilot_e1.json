@@ -1,0 +1,35 @@
+{
+  "_provenance": {
+    "written_at": "2026-12-08T18:34:29+0530",
+    "git_commit": "8868b15b78b8c56ec58958e2cb09c29ce034acdd",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "argv": [
+      "scripts/check_edits.py",
+      "--editor",
+      "E1",
+      "--manifest",
+      "manifests/pilot_e1.jsonl"
+    ]
+  },
+  "editor": "E1",
+  "reader": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+  "manifest": "manifests/pilot_e1.jsonl",
+  "n_edits": 50,
+  "counts": {
+    "applied": 38,
+    "unchanged": 7,
+    "other": 5
+  },
+  "applied_rate": 0.76,
+  "by_split": {
+    "train": {
+      "applied": 38,
+      "unchanged": 7,
+      "other": 5
+    }
+  },
+  "rule": "applied = VLM read of the printed field equals the intended new value"
+}

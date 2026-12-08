@@ -1,7 +1,7 @@
 {
   "_provenance": {
-    "written_at": "2026-12-06T15:24:53+0530",
-    "git_commit": "a4a73aa7e27973678ecb536098a3960cad0d7f57",
+    "written_at": "2026-12-08T18:29:59+0530",
+    "git_commit": "8868b15b78b8c56ec58958e2cb09c29ce034acdd",
     "git_dirty": true,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -13,38 +13,38 @@
   },
   "editor": "FLUX.2 [klein] 4B, mflux 4-bit, local Mac",
   "field": "birth_date",
-  "n_docs": 2,
+  "n_docs": 50,
   "ocr_engine": "tesseract 5.5.2",
   "checks": {
     "E1_ocr_reads_new": {
-      "rate": 1.0,
-      "k": 2,
-      "n": 2
+      "rate": 0.66,
+      "k": 33,
+      "n": 50
     },
     "E1_ocr_reads_old": {
-      "rate": 0.0,
-      "k": 0,
-      "n": 2
+      "rate": 0.12,
+      "k": 6,
+      "n": 50
     },
     "C1_ocr_reads_old": {
-      "rate": 1.0,
-      "k": 2,
-      "n": 2
+      "rate": 0.86,
+      "k": 43,
+      "n": 50
     },
     "C0_ocr_reads_old": {
-      "rate": 1.0,
-      "k": 2,
-      "n": 2
+      "rate": 0.82,
+      "k": 41,
+      "n": 50
     },
     "k2_auto_pass": {
-      "rate": 1.0,
-      "k": 2,
-      "n": 2
+      "rate": 0.66,
+      "k": 33,
+      "n": 50
     }
   },
   "mean_abs_drift_levels": {
-    "E1_outside_field_inside_crop": 16.056446775995795,
-    "C1_inside_crop": 15.901168823242188
+    "E1_outside_field_inside_crop": 9.995291443883954,
+    "C1_inside_crop": 9.685368448750545
   },
   "k2_rule": "K2 fails if fewer than half of the pilot edits pass. Auto pass = Tesseract reads the intended new value in the field box; read it against the C0 OCR baseline, and confirm with the visual contact sheet.",
   "run": {
@@ -52,18 +52,13 @@
     "mlx": "0.32.5",
     "machine": "arm64",
     "steps": 4,
-    "n_jobs": 2,
-    "load_seconds": 1.3148774579967721,
-    "seconds_per_image_mean": 76.4194417712497,
-    "seconds_per_image_first": 70.02380970800004,
-    "seconds_per_image_mean_excl_first": 78.55131912566624,
-    "mlx_peak_memory_gb": 5.067736328,
-    "process_max_rss_gb": 2.543648768,
-    "edit_sizes": [
-      [
-        512,
-        512
-      ]
-    ]
+    "n_jobs": 50,
+    "load_seconds_last_run": 0.7182088330000624,
+    "process_max_rss_gb_last_run": 1.100316672,
+    "n_images_timed": 40,
+    "seconds_per_image_mean": 99.09196624684999,
+    "seconds_per_image_median": 94.0,
+    "seconds_per_image_max": 151.26798479199988,
+    "mlx_peak_memory_gb_max": 5.07
   }
 }

@@ -87,3 +87,25 @@ def test_evaluate_handles_laundered_kinds_by_prefix():
     from veridoc.evaluation import strip_prefix
     res = evaluate(strip_prefix(rows, "R_"), n_boot=100)
     assert "E1_edit" in res["edits"]
+
+
+def test_edit_editor():
+    from veridoc.evaluation import edit_editor
+    assert edit_editor("E1_edit") == "E1"
+    assert edit_editor("R_E2_careful") == "E2"
+    assert edit_editor("E0_naive") is None
+    assert edit_editor("C1_E1") is None
+    assert edit_editor("C0") is None
+
+
+def test_drop_failed_edits():
+    from veridoc.evaluation import drop_failed_edits
+    rows = [{"kind": k, "group": g} for g in ("a", "b", "c")
+            for k in ("C0", "C1_E1", "E1_edit", "E1_careful", "R_E1_edit", "E0_naive")]
+    status = {"E1": {"a": "applied", "b": "unchanged"}}          # c has no label
+    kept, dropped = drop_failed_edits(rows, status)
+    ai = [r for r in kept if r["kind"] in ("E1_edit", "E1_careful", "R_E1_edit")]
+    assert {r["group"] for r in ai} == {"a"}
+    assert sum(r["kind"] in ("C0", "C1_E1", "E0_naive") for r in kept) == 9
+    assert dropped["E1_edit:unchanged"] == 1
+    assert dropped["E1_careful:unlabelled"] == 1

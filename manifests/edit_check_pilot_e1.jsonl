@@ -1,0 +1,50 @@
+{"group": "alb_id/47", "split": "train", "doc_type": null, "old": "29-10-1991", "new": "29-10-1992", "read": "29-10-1992", "status": "applied"}
+{"group": "alb_id/31", "split": "train", "doc_type": null, "old": "11-10-1979", "new": "11-10-1972", "read": "11-10-1972", "status": "applied"}
+{"group": "alb_id/68", "split": "train", "doc_type": null, "old": "04-05-1983", "new": "04-05-1982", "read": "04-05-1982", "status": "applied"}
+{"group": "alb_id/57", "split": "train", "doc_type": null, "old": "09-12-2002", "new": "09-12-1994", "read": "09-12-1994", "status": "applied"}
+{"group": "alb_id/80", "split": "train", "doc_type": null, "old": "15-09-1955", "new": "15-09-1956", "read": "15-09-1955", "status": "unchanged"}
+{"group": "aze_passport/68", "split": "train", "doc_type": null, "old": "19.10.1984", "new": "19.10.1992", "read": "19.10.1992", "status": "applied"}
+{"group": "aze_passport/90", "split": "train", "doc_type": null, "old": "29.05.2003", "new": "29.05.2006", "read": "29.05.2006", "status": "applied"}
+{"group": "aze_passport/85", "split": "train", "doc_type": null, "old": "09.12.1958", "new": "09.12.1952", "read": "09.12.1952", "status": "applied"}
+{"group": "aze_passport/87", "split": "train", "doc_type": null, "old": "08.09.1969", "new": "08.09.1965", "read": "08.09.1965", "status": "applied"}
+{"group": "aze_passport/07", "split": "train", "doc_type": null, "old": "05.04.1997", "new": "05.04.2005", "read": "05.04.2005", "status": "applied"}
+{"group": "esp_id/01", "split": "train", "doc_type": null, "old": "28 08 1973", "new": "28 08 1968", "read": "28 08 1973", "status": "unchanged"}
+{"group": "esp_id/03", "split": "train", "doc_type": null, "old": "28 10 1999", "new": "28 10 2006", "read": "28 10 2006", "status": "applied"}
+{"group": "esp_id/93", "split": "train", "doc_type": null, "old": "03 05 1970", "new": "03 05 1978", "read": "03 05 1978", "status": "applied"}
+{"group": "esp_id/27", "split": "train", "doc_type": null, "old": "09 03 1990", "new": "09 03 1984", "read": "09 03 1984", "status": "applied"}
+{"group": "esp_id/20", "split": "train", "doc_type": null, "old": "04 07 1977", "new": "04 07 1969", "read": "04 07 1967", "status": "other"}
+{"group": "est_id/53", "split": "train", "doc_type": null, "old": "22.07.1986", "new": "22.07.1990", "read": "22.07.1990", "status": "applied"}
+{"group": "est_id/83", "split": "train", "doc_type": null, "old": "24.05.2000", "new": "24.05.2004", "read": "24.05.2004", "status": "applied"}
+{"group": "est_id/73", "split": "train", "doc_type": null, "old": "17.12.1986", "new": "17.12.1982", "read": "17.12.1982", "status": "applied"}
+{"group": "est_id/94", "split": "train", "doc_type": null, "old": "28.03.1957", "new": "28.03.1950", "read": "28.03.1950", "status": "applied"}
+{"group": "est_id/59", "split": "train", "doc_type": null, "old": "09.12.1989", "new": "09.12.1980", "read": "09.12.1980", "status": "applied"}
+{"group": "fin_id/21", "split": "train", "doc_type": null, "old": "07. 02. 1995", "new": "07. 02. 1990", "read": "07.02.1990", "status": "applied"}
+{"group": "fin_id/83", "split": "train", "doc_type": null, "old": "14. 05. 1957", "new": "14. 05. 1959", "read": "14.05.1957", "status": "unchanged"}
+{"group": "fin_id/22", "split": "train", "doc_type": null, "old": "17. 03. 1995", "new": "17. 03. 1993", "read": "17.03.1995", "status": "unchanged"}
+{"group": "fin_id/91", "split": "train", "doc_type": null, "old": "06. 11. 1950", "new": "06. 11. 1942", "read": "06.11.1940", "status": "other"}
+{"group": "fin_id/98", "split": "train", "doc_type": null, "old": "14. 02. 1968", "new": "14. 02. 1976", "read": "14.02.1976", "status": "applied"}
+{"group": "grc_passport/47", "split": "train", "doc_type": null, "old": "04 Dec 78", "new": "04 Dec 73", "read": "04 Dec 78", "status": "unchanged"}
+{"group": "grc_passport/73", "split": "train", "doc_type": null, "old": "19 Jan 99", "new": "19 Jan 96", "read": "19 Jan 96", "status": "applied"}
+{"group": "grc_passport/20", "split": "train", "doc_type": null, "old": "06 Aug 98", "new": "06 Aug 90", "read": "06 Jug 90", "status": "other"}
+{"group": "grc_passport/76", "split": "train", "doc_type": null, "old": "06 Jul 79", "new": "06 Jul 76", "read": "06 Jul 76", "status": "applied"}
+{"group": "grc_passport/41", "split": "train", "doc_type": null, "old": "01 Apr 00", "new": "01 Apr 03", "read": "01 Apr 03", "status": "applied"}
+{"group": "lva_passport/39", "split": "train", "doc_type": null, "old": "01.01.1971.", "new": "01.01.1967.", "read": "01.01.1967.", "status": "applied"}
+{"group": "lva_passport/51", "split": "train", "doc_type": null, "old": "16.02.1975.", "new": "16.02.1971.", "read": "16.02.1971.", "status": "applied"}
+{"group": "lva_passport/14", "split": "train", "doc_type": null, "old": "04.06.1983.", "new": "04.06.1984.", "read": "04.046.1984", "status": "other"}
+{"group": "lva_passport/97", "split": "train", "doc_type": null, "old": "26.08.2003.", "new": "26.08.1996.", "read": "26.08.1996.", "status": "applied"}
+{"group": "lva_passport/32", "split": "train", "doc_type": null, "old": "10.11.1971.", "new": "10.11.1963.", "read": "10.11.1963.", "status": "applied"}
+{"group": "rus_internalpassport/86", "split": "train", "doc_type": null, "old": "15.02.1950", "new": "15.02.1944", "read": "15.02.1944", "status": "applied"}
+{"group": "rus_internalpassport/72", "split": "train", "doc_type": null, "old": "14.11.1981", "new": "14.11.1974", "read": "14.11.1974", "status": "applied"}
+{"group": "rus_internalpassport/99", "split": "train", "doc_type": null, "old": "21.01.2005", "new": "21.01.2003", "read": "21.01.2003", "status": "applied"}
+{"group": "rus_internalpassport/31", "split": "train", "doc_type": null, "old": "12.01.1982", "new": "12.01.1984", "read": "12.01.1984", "status": "applied"}
+{"group": "rus_internalpassport/62", "split": "train", "doc_type": null, "old": "21.08.1982", "new": "21.08.1987", "read": "21.08.1987", "status": "applied"}
+{"group": "srb_passport/01", "split": "train", "doc_type": null, "old": "22.11.1970", "new": "22.11.1967", "read": "22.11.1967", "status": "applied"}
+{"group": "srb_passport/49", "split": "train", "doc_type": null, "old": "19.02.1979", "new": "19.02.1983", "read": "19.02.1983", "status": "applied"}
+{"group": "srb_passport/70", "split": "train", "doc_type": null, "old": "12.08.1980", "new": "12.08.1981", "read": "12.08.1981", "status": "applied"}
+{"group": "srb_passport/77", "split": "train", "doc_type": null, "old": "11.05.1975", "new": "11.05.1973", "read": "11.05.1973", "status": "applied"}
+{"group": "srb_passport/34", "split": "train", "doc_type": null, "old": "17.01.1989", "new": "17.01.1990", "read": "17.01.1989", "status": "unchanged"}
+{"group": "svk_id/58", "split": "train", "doc_type": null, "old": "18.06.1996", "new": "18.06.1993", "read": "18.06.1996", "status": "unchanged"}
+{"group": "svk_id/36", "split": "train", "doc_type": null, "old": "26.01.1981", "new": "26.01.1978", "read": "26.01.1978", "status": "applied"}
+{"group": "svk_id/08", "split": "train", "doc_type": null, "old": "23.12.1961", "new": "23.12.1959", "read": "23.12.1969", "status": "other"}
+{"group": "svk_id/17", "split": "train", "doc_type": null, "old": "13.06.1983", "new": "13.06.1980", "read": "13.06.1980", "status": "applied"}
+{"group": "svk_id/37", "split": "train", "doc_type": null, "old": "18.09.1999", "new": "18.09.2008", "read": "18.09.2008", "status": "applied"}

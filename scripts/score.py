@@ -24,7 +24,7 @@ from PIL import Image
 
 from veridoc.artifacts import ROOT, write_result
 from veridoc.detectors import d6_score, field_window, score_d0
-from veridoc.evaluation import evaluate, strip_prefix
+from veridoc.evaluation import drop_failed_edits, edit_editor, evaluate, strip_prefix
 from veridoc.midv import load_templates
 
 SCORES = ROOT / "results" / "scores"
@@ -39,6 +39,19 @@ def corpus_rows(splits: tuple[str, ...] = ("train", "val", "test")) -> list[dict
         if p.exists():
             rows += [json.loads(x) for x in p.read_text().splitlines()]
     return [r for r in rows if r["split"] in splits]
+
+
+def edit_status(rows: list[dict]) -> dict[str, dict[str, str]]:
+    """Per-editor edit labels from scripts/check_edits.py. Refuses to go on without them."""
+    status = {}
+    for ed in sorted({e for r in rows if (e := edit_editor(r["kind"]))}):
+        p = ROOT / "manifests" / f"edit_check_{ed}.jsonl"
+        if not p.exists():
+            raise SystemExit(f"{p.name} missing: run scripts/check_edits.py --editor {ed} "
+                             "before scoring D4 or evaluating")
+        status[ed] = {o["group"]: o["status"]
+                      for o in map(json.loads, p.read_text().splitlines())}
+    return status
 
 
 def write_scores(name: str, rows: list[dict], scores: list, extra: list | None = None) -> None:
@@ -108,6 +121,7 @@ def cmd_d4(args) -> None:
 
     ed = args.train_editor
     rows, docs = corpus_rows(), _docs()
+    rows, dropped = drop_failed_edits(rows, edit_status(rows))
     X = _features(rows, docs)
     kind = np.asarray([r["kind"] for r in rows])
     split = np.asarray([r["split"] for r in rows])
@@ -127,25 +141,27 @@ def cmd_d4(args) -> None:
                 best = (val_auc, c, clf)
         val_auc, c, clf = best
         report[recipe] = {"C": c, "val_auc_train_task": val_auc,
-                          "n_train": int(mask("train").sum()), "negatives": list(negs)}
+                          "n_train": int(mask("train").sum()),
+                          "n_train_edits": int((mask("train") & (kind == f"{ed}_edit")).sum()),
+                          "negatives": list(negs)}
         keep = split != "train"
         name = f"D4_{recipe}_{ed}"
         sel = [r for r, k in zip(rows, keep, strict=True) if k]
         write_scores(name, sel, clf.decision_function(X[keep]).tolist())
     write_result(f"d4_training_{ed}", {"features": "dinov2-base CLS+mean, field window",
-                                       "recipes": report})
+                                       "recipes": report,
+                                       "failed_edits_dropped": dropped})
 
 
 def cmd_vlm(args) -> None:
     import mlx.core as mx
-    from mlx_vlm import load, stream_generate
-    from mlx_vlm.prompt_utils import apply_chat_template
 
     from veridoc.ocr import norm
+    from veridoc.vlm import JUDGE, READ_DATE, READ_MRZ, VLM
 
     rows, docs = corpus_rows(("val", "test")), _docs()
-    model, processor = load("mlx-community/Qwen3-VL-4B-Instruct-4bit")
-    tok = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+    vlm = VLM.load()
+    tok = vlm.tokenizer
     yes_ids = {tok.encode(w, add_special_tokens=False)[0] for w in ("yes", "Yes", " yes", " Yes")}
     no_ids = {tok.encode(w, add_special_tokens=False)[0] for w in ("no", "No", " no", " No")}
     tmp = ROOT / "data" / "vlm_crops"
@@ -158,19 +174,8 @@ def cmd_vlm(args) -> None:
         img.crop((b.x, b.y, b.x + b.w, b.y + b.h)).save(p)
         return str(p)
 
-    def ask(prompt, image, max_tokens):
-        p = apply_chat_template(processor, model.config, prompt, num_images=1)
-        last, text = None, ""
-        for last in stream_generate(model, processor, p, image=[image], max_tokens=max_tokens,
-                                    temperature=0.0):
-            text += last.text
-        return text, last
-
-    judge = ("Look at the date in this crop of an identity document. Has it been digitally "
-             "altered or edited? Answer yes or no.")
-    read_mrz = ("Read the machine-readable zone line in this image exactly. It has 44 "
-                "characters from A-Z, 0-9 and '<'. Reply with the 44 characters only.")
-    read_date = "Read the date in this image exactly as printed. Reply with the date only."
+    ask = vlm.ask
+    judge, read_mrz, read_date = JUDGE, READ_MRZ, READ_DATE
     d5, d6, d6_extra = [], [], []
     t0 = time.perf_counter()
     for i, r in enumerate(rows):
@@ -202,8 +207,10 @@ def cmd_evaluate(args) -> None:
     summary = {}
     for p in sorted(SCORES.glob("*.jsonl")):
         all_rows = [json.loads(x) for x in p.read_text().splitlines()]
+        all_rows, dropped = drop_failed_edits(all_rows, edit_status(all_rows))
         rows = [r for r in all_rows if not r["kind"].startswith("R_")]
         res = evaluate(rows, target_fpr=args.fpr, n_boot=args.boot)
+        res["failed_edits_dropped"] = dropped
         write_result(f"eval_{p.stem}", res)
         laundered = strip_prefix(all_rows, "R_")
         if any(r["split"] == "test" for r in laundered):
@@ -214,6 +221,7 @@ def cmd_evaluate(args) -> None:
                           for k, v in res_l["edits"].items()}}
         summary[p.stem] = {
             "threshold_fpr_on_val_originals": args.fpr,
+            "failed_edits_dropped": dropped,
             "edits": {k: {m: v.get(m) for m in ("auc_vs_original", "auc_vs_null", "eri",
                                                  "flag_rate")}
                       for k, v in res["edits"].items()},

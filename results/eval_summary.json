@@ -1,16 +1,14 @@
 {
   "_provenance": {
-    "written_at": "2026-12-07T21:54:12+0530",
-    "git_commit": "dd1bf724a7d3e1078340aab65bfb8658375bc183",
+    "written_at": "2026-12-08T18:36:21+0530",
+    "git_commit": "8868b15b78b8c56ec58958e2cb09c29ce034acdd",
     "git_dirty": true,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "machine": "arm64",
     "argv": [
       "scripts/score.py",
-      "evaluate",
-      "--boot",
-      "200"
+      "evaluate"
     ]
   },
   "D0_ela_laundered": {
@@ -29,6 +27,7 @@
   },
   "D0_ela": {
     "threshold_fpr_on_val_originals": 0.05,
+    "failed_edits_dropped": {},
     "edits": {
       "E0_careful": {
         "auc_vs_original": 0.3993055555555555,
@@ -64,6 +63,7 @@
   },
   "D0_noise": {
     "threshold_fpr_on_val_originals": 0.05,
+    "failed_edits_dropped": {},
     "edits": {
       "E0_careful": {
         "auc_vs_original": 0.3958333333333333,

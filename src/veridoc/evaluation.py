@@ -103,3 +103,34 @@ def _eri_ci(test: list[dict], kind: str, ctrl: str, n_boot: int, seed: int) -> d
 def strip_prefix(rows: list[dict], prefix: str) -> list[dict]:
     """Keep rows whose kind starts with `prefix` and drop it (e.g. laundered 'R_E1_edit')."""
     return [dict(r, kind=r["kind"][len(prefix):]) for r in rows if r["kind"].startswith(prefix)]
+
+
+def edit_editor(kind: str) -> str | None:
+    """'E1_edit', 'R_E1_careful' -> 'E1'; controls and classical edits -> None."""
+    k = kind.removeprefix("R_")
+    head = k.split("_")[0]
+    if head.startswith("E") and head[1:].isdigit() and head != "E0":
+        return head
+    return None
+
+
+def drop_failed_edits(rows: list[dict], status: dict[str, dict[str, str]]
+                      ) -> tuple[list[dict], dict[str, int]]:
+    """Remove AI-edit rows whose edit did not happen (scripts/check_edits.py).
+
+    status[editor][group] is 'applied', 'unchanged' or 'other'. An AI-edit row is kept only
+    if its document is 'applied'; a row with no label is dropped and counted, never kept.
+    Controls (C0, C1, C3) and classical edits pass through.
+    """
+    kept, dropped = [], defaultdict(int)
+    for r in rows:
+        ed = edit_editor(r["kind"])
+        if ed is None:
+            kept.append(r)
+            continue
+        st = status.get(ed, {}).get(r["group"], "unlabelled")
+        if st == "applied":
+            kept.append(r)
+        else:
+            dropped[f"{r['kind']}:{st}"] += 1
+    return kept, dict(dropped)
